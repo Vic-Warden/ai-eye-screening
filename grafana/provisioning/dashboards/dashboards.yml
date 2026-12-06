@@ -1,0 +1,10 @@
+# Load every dashboard JSON from the mounted folder
+apiVersion: 1
+
+providers:
+  - name: ai-eye-screening
+    type: file
+    disableDeletion: true
+    allowUiUpdates: false
+    options:
+      path: /var/lib/grafana/dashboards

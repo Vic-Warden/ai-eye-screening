@@ -1,0 +1,18 @@
+# Postgres (serving layer) as Grafana data source, loaded at startup
+apiVersion: 1
+
+datasources:
+  - name: Screening DB
+    uid: screening-db
+    type: grafana-postgresql-datasource
+    url: postgres:5432
+    user: ${POSTGRES_USER}
+    secureJsonData:
+      password: ${POSTGRES_PASSWORD}
+    jsonData:
+      database: ${POSTGRES_DB}
+      sslmode: disable
+      postgresVersion: 1600
+      timescaledb: false
+    isDefault: true
+    editable: false

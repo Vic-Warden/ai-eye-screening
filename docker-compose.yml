@@ -140,7 +140,35 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-screening}
     restart: unless-stopped
 
+  # Dataviz: light, monochrome dashboard on the serving layer
+  grafana:
+    image: grafana/grafana-oss:12.4.3
+    container_name: grafana
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-screening}
+      POSTGRES_USER: ${POSTGRES_USER:-screening}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-screening}
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_AUTH_ANONYMOUS_ENABLED: "true"            # read-only access for the demo
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_USERS_DEFAULT_THEME: light
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/screening-overview.json
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    restart: unless-stopped
+
 volumes:
   kafka-data:
   minio-data:
   postgres-data:
+  grafana-data:
