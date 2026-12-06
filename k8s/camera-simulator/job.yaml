@@ -1,0 +1,38 @@
+# Finite demo run. Sample images: node folder /data/sample (copied by scripts/setup-cluster.sh)
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: camera-simulator
+  namespace: ai-eye-screening
+spec:
+  backoffLimit: 3
+  ttlSecondsAfterFinished: 600
+  template:
+    metadata:
+      labels:
+        app: camera-simulator
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: camera-simulator
+          image: camera-simulator:latest
+          imagePullPolicy: Never
+          envFrom:
+            - configMapRef: { name: app-config }
+            - secretRef: { name: app-secrets }
+          env:
+            - { name: SAMPLE_DIR, value: /data/sample }
+            - { name: RATE, value: "1" }
+            - { name: MAX_EVENTS, value: "20" }
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 256Mi }
+          volumeMounts:
+            - name: samples
+              mountPath: /data/sample
+              readOnly: true
+      volumes:
+        - name: samples
+          hostPath:
+            path: /data/sample
+            type: Directory

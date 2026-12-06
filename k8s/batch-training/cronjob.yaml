@@ -1,0 +1,30 @@
+# Batch layer: nightly daily statistics
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: daily-stats
+  namespace: ai-eye-screening
+spec:
+  schedule: "0 2 * * *"
+  timeZone: Europe/Paris
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: daily-stats
+              image: daily-stats:latest
+              imagePullPolicy: Never
+              envFrom:
+                - configMapRef: { name: app-config }
+                - secretRef: { name: app-secrets }
+              env:
+                - { name: STATS_TIMEZONE, value: Europe/Paris }
+              resources:
+                requests: { cpu: 50m, memory: 64Mi }
+                limits: { memory: 256Mi }
