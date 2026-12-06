@@ -88,6 +88,10 @@ services:
     container_name: inference-api
     ports:
       - "8000:8000"
+    environment:
+      MODEL_PATH: /models/model.pt
+    volumes:
+      - ./models:/models:ro          # trained weights from services/batch-training
 
   # Fake retinal cameras: upload images to MinIO, publish events to Kafka
   camera-simulator:

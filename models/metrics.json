@@ -1,0 +1,136 @@
+{
+  "dataset": "bumbledeep/aptos",
+  "trained_at": "2026-12-06T17:43:16.464960+00:00",
+  "device": "mps",
+  "epochs": 10,
+  "train_size": 2929,
+  "val_size": 733,
+  "duration_s": 464.1,
+  "best": {
+    "accuracy": 0.8158253751705321,
+    "kappa": 0.8877616946090299,
+    "urgent_sensitivity": 0.7142857142857143,
+    "urgent_specificity": 0.9338582677165355,
+    "confusion_matrix": [
+      [
+        354,
+        5,
+        2,
+        0,
+        0
+      ],
+      [
+        3,
+        49,
+        16,
+        3,
+        3
+      ],
+      [
+        1,
+        20,
+        143,
+        31,
+        5
+      ],
+      [
+        0,
+        0,
+        9,
+        27,
+        3
+      ],
+      [
+        0,
+        4,
+        15,
+        15,
+        25
+      ]
+    ],
+    "epoch": 7,
+    "train_loss": 0.3593569417360416
+  },
+  "history": [
+    {
+      "accuracy": 0.7489768076398363,
+      "kappa": 0.7983067609924949,
+      "urgent_sensitivity": 0.35714285714285715,
+      "urgent_specificity": 0.9858267716535433,
+      "epoch": 1,
+      "train_loss": 1.142763139465719
+    },
+    {
+      "accuracy": 0.7708049113233287,
+      "kappa": 0.8632828655535102,
+      "urgent_sensitivity": 0.6938775510204082,
+      "urgent_specificity": 0.9212598425196851,
+      "epoch": 2,
+      "train_loss": 0.8434846304959915
+    },
+    {
+      "accuracy": 0.7530695770804912,
+      "kappa": 0.8384703252578434,
+      "urgent_sensitivity": 0.7551020408163265,
+      "urgent_specificity": 0.8976377952755905,
+      "epoch": 3,
+      "train_loss": 0.7235302243797638
+    },
+    {
+      "accuracy": 0.7858117326057299,
+      "kappa": 0.8694107628335548,
+      "urgent_sensitivity": 0.6428571428571429,
+      "urgent_specificity": 0.9401574803149606,
+      "epoch": 4,
+      "train_loss": 0.6168098542502245
+    },
+    {
+      "accuracy": 0.7803547066848567,
+      "kappa": 0.8561278004144909,
+      "urgent_sensitivity": 0.6632653061224489,
+      "urgent_specificity": 0.9291338582677166,
+      "epoch": 5,
+      "train_loss": 0.524446003813107
+    },
+    {
+      "accuracy": 0.7762619372442019,
+      "kappa": 0.869556785406342,
+      "urgent_sensitivity": 0.7551020408163265,
+      "urgent_specificity": 0.9086614173228347,
+      "epoch": 6,
+      "train_loss": 0.42797773352007934
+    },
+    {
+      "accuracy": 0.8158253751705321,
+      "kappa": 0.8877616946090299,
+      "urgent_sensitivity": 0.7142857142857143,
+      "urgent_specificity": 0.9338582677165355,
+      "epoch": 7,
+      "train_loss": 0.3593569417360416
+    },
+    {
+      "accuracy": 0.810368349249659,
+      "kappa": 0.8782140846012745,
+      "urgent_sensitivity": 0.6836734693877551,
+      "urgent_specificity": 0.9322834645669291,
+      "epoch": 8,
+      "train_loss": 0.30374288265922444
+    },
+    {
+      "accuracy": 0.8185538881309686,
+      "kappa": 0.882676288537215,
+      "urgent_sensitivity": 0.6530612244897959,
+      "urgent_specificity": 0.9448818897637795,
+      "epoch": 9,
+      "train_loss": 0.2466502209273814
+    },
+    {
+      "accuracy": 0.8158253751705321,
+      "kappa": 0.8838721891162742,
+      "urgent_sensitivity": 0.6530612244897959,
+      "urgent_specificity": 0.9448818897637795,
+      "epoch": 10,
+      "train_loss": 0.2477992371146937
+    }
+  ]
+}
