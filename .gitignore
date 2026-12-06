@@ -26,3 +26,4 @@ mlruns/
 
 # Kubernetes local
 kubeconfig*
+models/candidate*

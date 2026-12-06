@@ -171,8 +171,37 @@ services:
       - grafana-data:/var/lib/grafana
     restart: unless-stopped
 
+  # Model tracking and registry (batch layer)
+  mlflow:
+    build: ./services/mlflow
+    image: mlflow-server:latest
+    container_name: mlflow
+    ports:
+      - "5001:5000"                  # 5000 is taken by AirPlay on macOS
+    volumes:
+      - mlflow-data:/mlflow
+    restart: unless-stopped
+
+  # Batch job: daily statistics per center. Run on demand: docker compose run --rm daily-stats
+  daily-stats:
+    build: ./services/batch-training
+    image: daily-stats:latest
+    container_name: daily-stats
+    profiles: ["batch"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-screening}
+      POSTGRES_USER: ${POSTGRES_USER:-screening}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-screening}
+      STATS_TIMEZONE: Europe/Paris
+
 volumes:
   kafka-data:
   minio-data:
   postgres-data:
   grafana-data:
+  mlflow-data:
