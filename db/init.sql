@@ -15,7 +15,8 @@ CREATE TABLE IF NOT EXISTS screenings (
     confidence    REAL        NOT NULL,
     is_urgent     BOOLEAN     NOT NULL,
     inference_ms  REAL,
-    latency_ms    REAL        -- capture to result, end to end
+    latency_ms    REAL,       -- capture to result, end to end
+    true_grade    SMALLINT    -- ground truth, simulation only
 );
 
 CREATE INDEX IF NOT EXISTS idx_screenings_processed_at ON screenings (processed_at);

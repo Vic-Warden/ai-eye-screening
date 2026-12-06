@@ -113,6 +113,33 @@ services:
       - ./data/sample:/data/sample:ro
     restart: on-failure
 
+  # Speed layer worker: Kafka -> inference API -> Postgres (+ urgent alerts)
+  stream-processor:
+    build: ./services/stream-processor
+    image: stream-processor:latest
+    container_name: stream-processor
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+      inference-api:
+        condition: service_started
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      KAFKA_TOPIC_IMAGES: ${KAFKA_TOPIC_IMAGES:-retina-images}
+      KAFKA_TOPIC_ALERTS: ${KAFKA_TOPIC_ALERTS:-screening-alerts}
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-minioadmin123}
+      INFERENCE_API_URL: http://inference-api:8000
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-screening}
+      POSTGRES_USER: ${POSTGRES_USER:-screening}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-screening}
+    restart: unless-stopped
+
 volumes:
   kafka-data:
   minio-data:

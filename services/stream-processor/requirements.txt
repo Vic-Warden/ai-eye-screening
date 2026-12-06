@@ -1,0 +1,4 @@
+confluent-kafka==2.6.1
+boto3==1.35.81
+httpx==0.28.1
+psycopg[binary]==3.2.3
