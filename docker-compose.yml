@@ -89,6 +89,30 @@ services:
     ports:
       - "8000:8000"
 
+  # Fake retinal cameras: upload images to MinIO, publish events to Kafka
+  camera-simulator:
+    build: ./services/camera-simulator
+    image: camera-simulator:latest
+    container_name: camera-simulator
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+      minio:
+        condition: service_started
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      KAFKA_TOPIC_IMAGES: ${KAFKA_TOPIC_IMAGES:-retina-images}
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-minioadmin123}
+      MINIO_BUCKET: ${MINIO_BUCKET:-retina-images}
+      SAMPLE_DIR: /data/sample
+      RATE: ${SIMULATOR_RATE:-1}
+      MAX_EVENTS: ${SIMULATOR_MAX_EVENTS:-20}   # 0 = run forever
+    volumes:
+      - ./data/sample:/data/sample:ro
+    restart: on-failure
+
 volumes:
   kafka-data:
   minio-data:
